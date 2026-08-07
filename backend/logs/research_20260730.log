@@ -1,0 +1,41 @@
+2026-07-30 13:47:37,404 - ResearchAgent - INFO - Tavily client initialised with verified API key.
+2026-07-30 13:47:37,421 - ResearchAgent - INFO - Starting Merged Multi Research Agent App on port 5000
+2026-07-30 13:48:05,874 - ResearchAgent - INFO - Tavily client initialised with verified API key.
+2026-07-30 13:48:05,882 - ResearchAgent - INFO - Starting Merged Multi Research Agent App on port 5000
+2026-07-30 14:05:36,185 - ResearchAgent - INFO - VectorStore reset — index cleared.
+2026-07-30 14:05:36,209 - ResearchAgent - INFO - [10%] Searching web sources…
+2026-07-30 14:05:36,215 - ResearchAgent - INFO - Research Agent starting search for: adversial iot ml system
+2026-07-30 14:05:36,219 - ResearchAgent - INFO - Searching: 'adversial iot ml system' | max=5
+2026-07-30 14:05:46,772 - ResearchAgent - INFO - Tavily: 6 source(s) after formatting.
+2026-07-30 14:05:46,773 - ResearchAgent - INFO - Search complete — 6 source(s) retrieved.
+2026-07-30 14:05:46,773 - ResearchAgent - INFO - Research Agent successfully retrieved 6 unique sources.
+2026-07-30 14:05:46,773 - ResearchAgent - INFO - [30%] Ingesting data into vector memory…
+2026-07-30 14:05:46,791 - ResearchAgent - INFO - Splitting 6 documents into chunks
+2026-07-30 14:05:46,810 - ResearchAgent - INFO - Created 28 chunks
+2026-07-30 14:05:46,811 - ResearchAgent - INFO - Adding 28 chunks to vector store.
+2026-07-30 14:05:46,824 - ResearchAgent - INFO - HuggingFace InferenceClient initialised for embeddings (remote API).
+2026-07-30 14:07:06,495 - ResearchAgent - INFO - Tavily client initialised with verified API key.
+2026-07-30 14:07:06,508 - ResearchAgent - INFO - Starting Merged Multi Research Agent App on port 5000
+2026-07-30 14:09:28,124 - ResearchAgent - INFO - VectorStore reset — index cleared.
+2026-07-30 14:09:28,126 - ResearchAgent - INFO - [10%] Searching web sources…
+2026-07-30 14:09:28,134 - ResearchAgent - INFO - Research Agent starting search for: adversial iot ml system
+2026-07-30 14:09:28,142 - ResearchAgent - INFO - Searching: 'adversial iot ml system' | max=5
+2026-07-30 14:09:30,454 - ResearchAgent - INFO - Tavily: 6 source(s) after formatting.
+2026-07-30 14:09:30,457 - ResearchAgent - INFO - Search complete — 6 source(s) retrieved.
+2026-07-30 14:09:30,458 - ResearchAgent - INFO - Research Agent successfully retrieved 6 unique sources.
+2026-07-30 14:09:30,458 - ResearchAgent - INFO - [30%] Ingesting data into vector memory…
+2026-07-30 14:09:30,461 - ResearchAgent - INFO - Splitting 6 documents into chunks
+2026-07-30 14:09:30,464 - ResearchAgent - INFO - Created 28 chunks
+2026-07-30 14:09:30,464 - ResearchAgent - INFO - Adding 28 chunks to vector store.
+2026-07-30 14:09:30,465 - ResearchAgent - INFO - HuggingFace InferenceClient initialised for embeddings (remote API).
+2026-07-30 14:09:40,021 - ResearchAgent - INFO - Successfully got 28 embeddings from API.
+2026-07-30 14:09:40,028 - ResearchAgent - INFO - VectorStore now holds 28 chunks.
+2026-07-30 14:09:40,032 - ResearchAgent - INFO - [50%] Retrieving relevant context…
+2026-07-30 14:09:40,033 - ResearchAgent - INFO - Retrieving top-5 chunks for query: adversial iot ml system
+2026-07-30 14:09:40,417 - ResearchAgent - INFO - Successfully got 1 embeddings from API.
+2026-07-30 14:09:40,422 - ResearchAgent - INFO - [65%] Summarising and synthesising findings…
+2026-07-30 14:09:40,422 - ResearchAgent - INFO - Summarizer: synthesising findings for 'adversial iot ml system'
+2026-07-30 14:09:40,422 - ResearchAgent - INFO - HuggingFace InferenceClient initialised (remote API).
+2026-07-30 14:09:40,809 - ResearchAgent - WARNING - Model 'mistralai/Mixtral-8x7B-Instruct-v0.1' failed: [WinError 10053] An established connection was aborted by the software in your host machine. Trying next…
+2026-07-30 14:10:07,261 - ResearchAgent - INFO - Tavily client initialised with verified API key.
+2026-07-30 14:10:07,274 - ResearchAgent - INFO - Starting Merged Multi Research Agent App on port 5000

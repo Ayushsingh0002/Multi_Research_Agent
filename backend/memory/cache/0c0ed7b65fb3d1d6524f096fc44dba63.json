@@ -1,0 +1,58 @@
+{
+    "topic": "multi research agent",
+    "report": {
+        "title": "Research Report: Multi Research Agent",
+        "abstract": "",
+        "introduction": "",
+        "key_findings": "",
+        "methodology": "",
+        "challenges": "",
+        "future_directions": "",
+        "conclusion": "",
+        "insights": [
+            "Multi-agent research systems can solve problems beyond single-agent capabilities through coordinated efforts.",
+            "A 90.2% improvement in performance was achieved when using a multi-agent system with Claude Opus 4 as the lead agent and Claude Sonnet 4 subagents.",
+            "The Research feature of the Anthropic system uses multiple Claude agents to explore complex topics more effectively.",
+            "Agent coordination, evaluation, and reliability are challenges in building multi-agent research systems.",
+            "Context engineering is important in ensuring that each sub-agent has the appropriate context.",
+            "A 90.2% improvement in performance was achieved when using a multi-agent system with Claude Opus 4 as the lead agent and Claude Sonnet 4 subagents."
+        ],
+        "findings": "**ABSTRACT**\n\nThis report presents a comprehensive overview of the current state of multi-agent research systems, highlighting their potential to excel in complex research tasks by dividing work among specialized agents, improving efficiency and reliability. The development of these systems is an active area of research, with ongoing efforts to improve their performance, reliability, and scalability. This report identifies key findings, challenges, and future directions in the field of multi-agent research systems.\n\n**INTRODUCTION**\n\nThe increasing complexity of research tasks has led to the development of multi-agent research systems, which have the potential to excel in complex tasks by dividing work among specialized agents. These systems are increasingly used in diverse fields for enhanced problem-solving. The development of multi-agent research systems is an active area of research, with ongoing efforts to improve their performance, reliability, and scalability. This report aims to provide an overview of the current state of multi-agent research systems, highlighting their benefits, challenges, and future directions.\n\n**KEY FINDINGS**\n\n1. Multi-agent research systems can solve problems beyond single-agent capabilities through coordinated efforts.\n2. Agent coordination, evaluation, and reliability are significant challenges in building multi-agent research systems.\n3. Context engineering is crucial in ensuring that each sub-agent has the appropriate context.\n\n**METHODOLOGY**\n\nThe methodology used in this report is based on a review of the research findings, identifying verified and accurate information, removing duplicate or contradictory statements, correcting clearly inaccurate claims, and preserving well-supported findings.\n\n**CHALLENGES**\n\nThe development of multi-agent research systems is not without its challenges. Agent coordination, evaluation, and reliability are significant challenges in building these systems. Additionally, context engineering is crucial in ensuring that each sub-agent has the appropriate context.\n\n**FUTURE DIRECTIONS**\n\nFuture directions in the field of multi-agent research systems include continued efforts to improve their performance, reliability, and scalability. The development of new techniques and methods for agent coordination, evaluation, and reliability is also an area of ongoing research.\n\n**CONCLUSION**\n\nIn conclusion, multi-agent research systems have the potential to excel in complex research tasks by dividing work among specialized agents, improving efficiency and reliability. The development of these systems is an active area of research, with ongoing efforts to improve their performance, reliability, and scalability. While there are challenges to be addressed, the benefits of multi-agent research systems make them an important area of study.",
+        "references": [
+            "tavily.com. (2026). Tavily Synthesised Answer. Retrieved from https://tavily.com",
+            "anthropic.com. (2026). How we built our multi-agent research system - Anthropic. Retrieved from https://www.anthropic.com/engineering/multi-agent-research-system",
+            "tetrate.io. (2026). Multi-Agent Systems: Design Patterns and Orchestration - Tetrate. Retrieved from https://tetrate.io/learn/ai/multi-agent-systems",
+            "trilogyai.substack.com. (2026). Multi-Agent Deep Research Architecture. Retrieved from https://trilogyai.substack.com/p/multi-agent-deep-research-architecture",
+            "en.wikipedia.org. (2026). Multi-agent system - Wikipedia. Retrieved from https://en.wikipedia.org/wiki/Multi-agent_system",
+            "langchain.com. (2026). How and when to build multi-agent systems - LangChain. Retrieved from https://www.langchain.com/blog/how-and-when-to-build-multi-agent-systems"
+        ]
+    },
+    "confidence": 80,
+    "sources_count": 6,
+    "sources": [
+        {
+            "title": "Tavily Synthesised Answer",
+            "url": "https://tavily.com"
+        },
+        {
+            "title": "How we built our multi-agent research system - Anthropic",
+            "url": "https://www.anthropic.com/engineering/multi-agent-research-system"
+        },
+        {
+            "title": "Multi-Agent Systems: Design Patterns and Orchestration - Tetrate",
+            "url": "https://tetrate.io/learn/ai/multi-agent-systems"
+        },
+        {
+            "title": "Multi-Agent Deep Research Architecture",
+            "url": "https://trilogyai.substack.com/p/multi-agent-deep-research-architecture"
+        },
+        {
+            "title": "Multi-agent system - Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Multi-agent_system"
+        },
+        {
+            "title": "How and when to build multi-agent systems - LangChain",
+            "url": "https://www.langchain.com/blog/how-and-when-to-build-multi-agent-systems"
+        }
+    ]
+}

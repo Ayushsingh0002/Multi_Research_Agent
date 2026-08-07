@@ -1,0 +1,370 @@
+2026-06-08 12:47:46,720 - ResearchAgent - WARNING - Tavily API key not found. Using DuckDuckGo as fallback.
+2026-06-08 12:47:46,751 - ResearchAgent - INFO - Starting Merged Multi Research Agent App on port 5000
+2026-06-08 12:48:18,447 - ResearchAgent - WARNING - Tavily API key not found. Using DuckDuckGo as fallback.
+2026-06-08 12:48:18,457 - ResearchAgent - INFO - Starting Merged Multi Research Agent App on port 5000
+2026-06-08 12:48:32,570 - ResearchAgent - INFO - Researching web sources...
+2026-06-08 12:48:32,572 - ResearchAgent - INFO - Research Agent starting search for: emotion detection with text using nlp and deep learning
+2026-06-08 12:48:32,573 - ResearchAgent - INFO - Performing web search for: emotion detection with text using nlp and deep learning
+2026-06-08 12:55:56,588 - ResearchAgent - INFO - TAVILY_API_KEY is not set — DuckDuckGo will be used for web search. Add a Tavily key to .env for higher-quality results.
+2026-06-08 12:57:17,408 - ResearchAgent - INFO - TAVILY_API_KEY is not set — DuckDuckGo will be used for web search. Add a Tavily key to .env for higher-quality results.
+2026-06-08 12:57:41,873 - ResearchAgent - INFO - Starting Merged Multi Research Agent App on port 5000
+2026-06-08 12:57:43,161 - ResearchAgent - INFO - TAVILY_API_KEY is not set — DuckDuckGo will be used for web search. Add a Tavily key to .env for higher-quality results.
+2026-06-08 12:58:03,387 - ResearchAgent - INFO - Starting Merged Multi Research Agent App on port 5000
+2026-06-08 12:58:22,327 - ResearchAgent - INFO - Researching web sources...
+2026-06-08 12:58:22,335 - ResearchAgent - INFO - Research Agent starting search for: emotion detection with text using nlp and deep learning
+2026-06-08 13:06:42,439 - ResearchAgent - INFO - Tavily search client initialised.
+2026-06-08 13:06:42,814 - ResearchAgent - INFO - Starting Merged Multi Research Agent App on port 5000
+2026-06-08 13:07:05,354 - ResearchAgent - INFO - Tavily search client initialised.
+2026-06-08 13:07:05,367 - ResearchAgent - INFO - Starting Merged Multi Research Agent App on port 5000
+2026-06-08 13:07:13,050 - ResearchAgent - INFO - Researching web sources...
+2026-06-08 13:07:13,057 - ResearchAgent - INFO - Research Agent starting search for: emotion detection with text using nlp and deep learning
+2026-06-08 13:07:17,127 - ResearchAgent - INFO - Tavily returned 5 result(s).
+2026-06-08 13:07:17,128 - ResearchAgent - INFO - Research Agent successfully retrieved 5 unique sources.
+2026-06-08 13:07:17,128 - ResearchAgent - INFO - Ingesting data into vector memory...
+2026-06-08 13:07:17,134 - ResearchAgent - INFO - Splitting 5 documents into chunks
+2026-06-08 13:07:17,137 - ResearchAgent - INFO - Created 15 chunks
+2026-06-08 13:07:17,138 - ResearchAgent - INFO - Adding 15 chunks to vector store
+2026-06-08 13:07:17,139 - ResearchAgent - INFO - HuggingFace InferenceClient initialised for embeddings (remote API).
+2026-06-08 13:07:42,427 - ResearchAgent - INFO - Tavily search client initialised.
+2026-06-08 13:07:42,440 - ResearchAgent - INFO - Starting Merged Multi Research Agent App on port 5000
+2026-06-08 13:07:55,270 - ResearchAgent - INFO - Researching web sources...
+2026-06-08 13:07:55,271 - ResearchAgent - INFO - Research Agent starting search for: emotion detection with text using nlp and deep learning
+2026-06-08 13:07:57,089 - ResearchAgent - INFO - Tavily returned 5 result(s).
+2026-06-08 13:07:57,089 - ResearchAgent - INFO - Research Agent successfully retrieved 5 unique sources.
+2026-06-08 13:07:57,089 - ResearchAgent - INFO - Ingesting data into vector memory...
+2026-06-08 13:07:57,090 - ResearchAgent - INFO - Splitting 5 documents into chunks
+2026-06-08 13:07:57,093 - ResearchAgent - INFO - Created 15 chunks
+2026-06-08 13:07:57,094 - ResearchAgent - INFO - Adding 15 chunks to vector store
+2026-06-08 13:07:57,094 - ResearchAgent - INFO - HuggingFace InferenceClient initialised for embeddings (remote API).
+2026-06-08 13:08:03,660 - ResearchAgent - INFO - Successfully got 15 embeddings from API.
+2026-06-08 13:08:03,664 - ResearchAgent - INFO - Successfully added chunks to FAISS index
+2026-06-08 13:08:03,670 - ResearchAgent - INFO - Retrieving relevant context...
+2026-06-08 13:08:03,671 - ResearchAgent - INFO - Retrieving context for query: emotion detection with text using nlp and deep learning
+2026-06-08 13:08:25,952 - ResearchAgent - INFO - Tavily search client initialised.
+2026-06-08 13:08:25,958 - ResearchAgent - INFO - Starting Merged Multi Research Agent App on port 5000
+2026-06-08 13:08:31,556 - ResearchAgent - INFO - Researching web sources...
+2026-06-08 13:08:31,557 - ResearchAgent - INFO - Research Agent starting search for: emotion detection with text using nlp and deep learning
+2026-06-08 13:08:33,174 - ResearchAgent - INFO - Tavily returned 5 result(s).
+2026-06-08 13:08:33,175 - ResearchAgent - INFO - Research Agent successfully retrieved 5 unique sources.
+2026-06-08 13:08:33,176 - ResearchAgent - INFO - Ingesting data into vector memory...
+2026-06-08 13:08:33,176 - ResearchAgent - INFO - Splitting 5 documents into chunks
+2026-06-08 13:08:33,178 - ResearchAgent - INFO - Created 15 chunks
+2026-06-08 13:08:33,178 - ResearchAgent - INFO - Adding 15 chunks to vector store
+2026-06-08 13:08:33,179 - ResearchAgent - INFO - HuggingFace InferenceClient initialised for embeddings (remote API).
+2026-06-08 13:08:39,194 - ResearchAgent - INFO - Successfully got 15 embeddings from API.
+2026-06-08 13:08:39,195 - ResearchAgent - INFO - Successfully added chunks to FAISS index
+2026-06-08 13:08:39,195 - ResearchAgent - INFO - Retrieving relevant context...
+2026-06-08 13:08:39,195 - ResearchAgent - INFO - Retrieving context for query: emotion detection with text using nlp and deep learning
+2026-06-08 13:08:39,511 - ResearchAgent - INFO - Successfully got 1 embeddings from API.
+2026-06-08 13:08:39,515 - ResearchAgent - INFO - Summarizing findings...
+2026-06-08 13:08:39,515 - ResearchAgent - INFO - Summarizer Agent synthesizing insights for: emotion detection with text using nlp and deep learning
+2026-06-08 13:08:39,516 - ResearchAgent - INFO - HuggingFace InferenceClient initialised (remote API mode).
+2026-06-08 13:08:58,430 - ResearchAgent - INFO - Tavily search client initialised.
+2026-06-08 13:08:58,438 - ResearchAgent - INFO - Starting Merged Multi Research Agent App on port 5000
+2026-06-08 13:13:43,943 - ResearchAgent - INFO - Tavily search client initialised.
+2026-06-08 13:14:11,257 - ResearchAgent - INFO - Tavily search client initialised.
+2026-06-08 13:14:17,274 - ResearchAgent - INFO - Tavily search client initialised.
+2026-06-08 13:14:47,642 - ResearchAgent - INFO - Tavily search client initialised.
+2026-06-08 13:16:45,403 - ResearchAgent - INFO - Tavily search client initialised.
+2026-06-08 13:17:17,006 - ResearchAgent - INFO - Tavily search client initialised.
+2026-06-08 13:17:22,591 - ResearchAgent - INFO - Tavily search client initialised.
+2026-06-08 13:17:58,447 - ResearchAgent - INFO - Tavily search client initialised.
+2026-06-08 13:19:45,448 - ResearchAgent - INFO - Tavily search client initialised.
+2026-06-08 13:19:45,462 - ResearchAgent - INFO - Starting Merged Multi Research Agent App on port 5000
+2026-06-08 13:20:22,148 - ResearchAgent - INFO - Tavily search client initialised.
+2026-06-08 13:20:22,177 - ResearchAgent - INFO - Starting Merged Multi Research Agent App on port 5000
+2026-06-08 13:20:28,403 - ResearchAgent - INFO - Researching web sources...
+2026-06-08 13:20:28,407 - ResearchAgent - INFO - Research Agent starting search for: emotion detection with text using nlp and deep learning
+2026-06-08 13:20:31,368 - ResearchAgent - INFO - Tavily returned 5 result(s).
+2026-06-08 13:20:31,368 - ResearchAgent - INFO - Research Agent successfully retrieved 5 unique sources.
+2026-06-08 13:20:31,369 - ResearchAgent - INFO - Ingesting data into vector memory...
+2026-06-08 13:20:31,376 - ResearchAgent - INFO - Splitting 5 documents into chunks
+2026-06-08 13:20:31,386 - ResearchAgent - INFO - Created 15 chunks
+2026-06-08 13:20:31,388 - ResearchAgent - INFO - Adding 15 chunks to vector store
+2026-06-08 13:20:31,400 - ResearchAgent - INFO - HuggingFace InferenceClient initialised for embeddings (remote API).
+2026-06-08 13:20:39,510 - ResearchAgent - INFO - Successfully got 15 embeddings from API.
+2026-06-08 13:20:39,598 - ResearchAgent - INFO - Successfully added chunks to FAISS index
+2026-06-08 13:20:39,607 - ResearchAgent - INFO - Retrieving relevant context...
+2026-06-08 13:20:39,608 - ResearchAgent - INFO - Retrieving context for query: emotion detection with text using nlp and deep learning
+2026-06-08 13:20:40,124 - ResearchAgent - INFO - Successfully got 1 embeddings from API.
+2026-06-08 13:20:40,153 - ResearchAgent - INFO - Summarizing findings...
+2026-06-08 13:20:40,169 - ResearchAgent - INFO - Summarizer Agent synthesizing insights for: emotion detection with text using nlp and deep learning
+2026-06-08 13:20:40,170 - ResearchAgent - INFO - HuggingFace InferenceClient initialised (remote API mode).
+2026-06-08 13:20:40,535 - ResearchAgent - WARNING - Model 'mistralai/Mixtral-8x7B-Instruct-v0.1' failed: (Request ID: Root=1-6a267450-77eea1066be5f8e35222a218;cde70e37-5389-4ad3-8291-e378341789c1)
+
+Bad request:
+{'message': "The requested model 'mistralai/Mixtral-8x7B-Instruct-v0.1' is not a chat model.", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_supported'}. Trying next model in chain…
+2026-06-08 13:20:43,609 - ResearchAgent - INFO - Successfully got response from meta-llama/Meta-Llama-3-8B-Instruct
+2026-06-08 13:20:44,014 - ResearchAgent - WARNING - Model 'mistralai/Mixtral-8x7B-Instruct-v0.1' failed: (Request ID: Root=1-6a267454-7081d260162c1e7403e71f3f;b58a7642-6d9f-4210-84dc-764ac958f8dd)
+
+Bad request:
+{'message': "The requested model 'mistralai/Mixtral-8x7B-Instruct-v0.1' is not a chat model.", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_supported'}. Trying next model in chain…
+2026-06-08 13:20:45,835 - ResearchAgent - INFO - Successfully got response from meta-llama/Meta-Llama-3-8B-Instruct
+2026-06-08 13:20:45,837 - ResearchAgent - INFO - Verifying facts...
+2026-06-08 13:20:45,837 - ResearchAgent - INFO - Verifier Agent checking findings for: emotion detection with text using nlp and deep learning
+2026-06-08 13:20:46,268 - ResearchAgent - WARNING - Model 'mistralai/Mixtral-8x7B-Instruct-v0.1' failed: (Request ID: Root=1-6a267456-50505166604213ca5845d15b;64b6d347-de67-4e58-b55e-1690e47171ce)
+
+Bad request:
+{'message': "The requested model 'mistralai/Mixtral-8x7B-Instruct-v0.1' is not a chat model.", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_supported'}. Trying next model in chain…
+2026-06-08 13:20:48,728 - ResearchAgent - INFO - Successfully got response from meta-llama/Meta-Llama-3-8B-Instruct
+2026-06-08 13:20:48,728 - ResearchAgent - INFO - Generating citations and final report...
+2026-06-08 13:20:48,729 - ResearchAgent - INFO - Citation Agent generating references in APA style
+2026-06-08 13:20:48,729 - ResearchAgent - INFO - Reporter Agent structuring final report for: emotion detection with text using nlp and deep learning
+2026-06-08 13:20:49,134 - ResearchAgent - WARNING - Model 'mistralai/Mixtral-8x7B-Instruct-v0.1' failed: (Request ID: Root=1-6a267459-40c576a47703b57e055d08c0;55a683fd-82d8-40c5-b484-5560d48a47df)
+
+Bad request:
+{'message': "The requested model 'mistralai/Mixtral-8x7B-Instruct-v0.1' is not a chat model.", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_supported'}. Trying next model in chain…
+2026-06-08 13:20:51,480 - ResearchAgent - INFO - Successfully got response from meta-llama/Meta-Llama-3-8B-Instruct
+2026-06-08 13:20:52,002 - ResearchAgent - WARNING - Model 'mistralai/Mixtral-8x7B-Instruct-v0.1' failed: (Request ID: Root=1-6a26745c-057b2a186c5eb094243ead62;a66fde2f-9dcd-43f5-bbc0-162363df300c)
+
+Bad request:
+{'message': "The requested model 'mistralai/Mixtral-8x7B-Instruct-v0.1' is not a chat model.", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_supported'}. Trying next model in chain…
+2026-06-08 13:20:53,848 - ResearchAgent - INFO - Successfully got response from meta-llama/Meta-Llama-3-8B-Instruct
+2026-06-08 13:20:53,849 - ResearchAgent - INFO - Research complete
+2026-06-08 13:27:53,409 - ResearchAgent - INFO - Tavily search client initialised.
+2026-06-08 13:27:54,877 - ResearchAgent - INFO - Starting Merged Multi Research Agent App on port 5000
+2026-06-08 13:28:49,423 - ResearchAgent - INFO - Tavily search client initialised.
+2026-06-08 13:28:54,424 - ResearchAgent - INFO - Tavily search client initialised.
+2026-06-08 13:28:54,437 - ResearchAgent - INFO - Starting Merged Multi Research Agent App on port 5000
+2026-06-08 13:30:24,219 - ResearchAgent - INFO - Tavily search client initialised.
+2026-06-08 13:31:16,188 - ResearchAgent - INFO - Tavily search client initialised.
+2026-06-08 13:31:27,995 - ResearchAgent - INFO - Tavily search client initialised.
+2026-06-08 13:31:28,006 - ResearchAgent - INFO - Starting Merged Multi Research Agent App on port 5000
+2026-06-08 13:33:43,491 - ResearchAgent - INFO - Settings updated: MAX_SEARCH_RESULTS=5
+2026-06-08 13:34:28,426 - ResearchAgent - INFO - Researching web sources...
+2026-06-08 13:34:28,432 - ResearchAgent - INFO - Research Agent starting search for: emotion detection with text using nlp and  deep learning
+2026-06-08 13:34:31,755 - ResearchAgent - INFO - Tavily returned 5 result(s).
+2026-06-08 13:34:33,008 - ResearchAgent - INFO - Research Agent successfully retrieved 5 unique sources.
+2026-06-08 13:34:33,009 - ResearchAgent - INFO - Ingesting data into vector memory...
+2026-06-08 13:34:33,026 - ResearchAgent - INFO - Splitting 5 documents into chunks
+2026-06-08 13:34:33,067 - ResearchAgent - INFO - Created 15 chunks
+2026-06-08 13:34:33,072 - ResearchAgent - INFO - Adding 15 chunks to vector store
+2026-06-08 13:34:33,088 - ResearchAgent - INFO - HuggingFace InferenceClient initialised for embeddings (remote API).
+2026-06-08 13:34:41,489 - ResearchAgent - INFO - Successfully got 15 embeddings from API.
+2026-06-08 13:34:41,541 - ResearchAgent - INFO - Successfully added chunks to FAISS index
+2026-06-08 13:34:41,557 - ResearchAgent - INFO - Retrieving relevant context...
+2026-06-08 13:34:41,602 - ResearchAgent - INFO - Retrieving context for query: emotion detection with text using nlp and  deep learning
+2026-06-08 13:34:42,168 - ResearchAgent - INFO - Successfully got 1 embeddings from API.
+2026-06-08 13:34:42,174 - ResearchAgent - INFO - Summarizing findings...
+2026-06-08 13:34:42,175 - ResearchAgent - INFO - Summarizer Agent synthesizing insights for: emotion detection with text using nlp and  deep learning
+2026-06-08 13:34:42,183 - ResearchAgent - INFO - HuggingFace InferenceClient initialised (remote API mode).
+2026-06-08 13:34:42,682 - ResearchAgent - WARNING - Model 'mistralai/Mixtral-8x7B-Instruct-v0.1' failed: (Request ID: Root=1-6a26779a-1811afa75e1908930b16340b;e9bc6c00-df53-4bfc-b0f1-c656a9efe514)
+
+Bad request:
+{'message': "The requested model 'mistralai/Mixtral-8x7B-Instruct-v0.1' is not a chat model.", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_supported'}. Trying next model in chain…
+2026-06-08 13:34:45,279 - ResearchAgent - INFO - Successfully got response from meta-llama/Meta-Llama-3-8B-Instruct
+2026-06-08 13:34:45,741 - ResearchAgent - WARNING - Model 'mistralai/Mixtral-8x7B-Instruct-v0.1' failed: (Request ID: Root=1-6a26779d-107b61074e5f4ad035aa31a8;65dbcdc1-6b0e-464b-b6e1-f3d1545de7a8)
+
+Bad request:
+{'message': "The requested model 'mistralai/Mixtral-8x7B-Instruct-v0.1' is not a chat model.", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_supported'}. Trying next model in chain…
+2026-06-08 13:34:47,383 - ResearchAgent - INFO - Successfully got response from meta-llama/Meta-Llama-3-8B-Instruct
+2026-06-08 13:34:47,386 - ResearchAgent - INFO - Verifying facts...
+2026-06-08 13:34:47,387 - ResearchAgent - INFO - Verifier Agent checking findings for: emotion detection with text using nlp and  deep learning
+2026-06-08 13:34:47,731 - ResearchAgent - WARNING - Model 'mistralai/Mixtral-8x7B-Instruct-v0.1' failed: (Request ID: Root=1-6a26779f-53c5abb13c88547e1251f845;65df1b19-5e78-494c-be53-fdd3c74b5c5b)
+
+Bad request:
+{'message': "The requested model 'mistralai/Mixtral-8x7B-Instruct-v0.1' is not a chat model.", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_supported'}. Trying next model in chain…
+2026-06-08 13:34:49,841 - ResearchAgent - INFO - Successfully got response from meta-llama/Meta-Llama-3-8B-Instruct
+2026-06-08 13:34:49,841 - ResearchAgent - INFO - Generating citations and final report...
+2026-06-08 13:34:49,842 - ResearchAgent - INFO - Citation Agent generating references in APA style
+2026-06-08 13:34:49,842 - ResearchAgent - INFO - Reporter Agent structuring final report for: emotion detection with text using nlp and  deep learning
+2026-06-08 13:34:50,247 - ResearchAgent - WARNING - Model 'mistralai/Mixtral-8x7B-Instruct-v0.1' failed: (Request ID: Root=1-6a2677a2-3d3e444b58992a566336a5d3;3f22d88c-baf0-4bdd-bcc6-20e2f97984d1)
+
+Bad request:
+{'message': "The requested model 'mistralai/Mixtral-8x7B-Instruct-v0.1' is not a chat model.", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_supported'}. Trying next model in chain…
+2026-06-08 13:34:51,687 - ResearchAgent - INFO - Successfully got response from meta-llama/Meta-Llama-3-8B-Instruct
+2026-06-08 13:34:51,987 - ResearchAgent - WARNING - Model 'mistralai/Mixtral-8x7B-Instruct-v0.1' failed: (Request ID: Root=1-6a2677a4-7e3d028517b5756d29784b66;079d8287-8577-439c-81c0-df03c588553e)
+
+Bad request:
+{'message': "The requested model 'mistralai/Mixtral-8x7B-Instruct-v0.1' is not a chat model.", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_supported'}. Trying next model in chain…
+2026-06-08 13:34:53,887 - ResearchAgent - INFO - Successfully got response from meta-llama/Meta-Llama-3-8B-Instruct
+2026-06-08 13:34:53,887 - ResearchAgent - INFO - Research complete
+2026-06-08 13:34:54,017 - ResearchAgent - INFO - Cached research results for query: emotion detection with text using nlp and  deep learning
+2026-06-08 13:39:03,771 - ResearchAgent - INFO - Generating PDF report: D:\Desktop\multi_research\backend\memory\research_memory\emotion_detection_with_text_using_nlp_and__deep_learning_report.pdf
+2026-06-08 13:40:12,559 - ResearchAgent - INFO - Cache hit for query: emotion detection with text using nlp and  deep learning
+2026-06-08 13:40:12,563 - ResearchAgent - INFO - Cache hit for topic: emotion detection with text using nlp and  deep learning
+2026-06-08 13:40:36,377 - ResearchAgent - INFO - Researching web sources...
+2026-06-08 13:40:36,399 - ResearchAgent - INFO - Research Agent starting search for: ayush singh
+2026-06-08 13:40:41,581 - ResearchAgent - INFO - Tavily returned 5 result(s).
+2026-06-08 13:40:41,582 - ResearchAgent - INFO - Research Agent successfully retrieved 5 unique sources.
+2026-06-08 13:40:41,583 - ResearchAgent - INFO - Ingesting data into vector memory...
+2026-06-08 13:40:41,583 - ResearchAgent - INFO - Splitting 5 documents into chunks
+2026-06-08 13:40:41,590 - ResearchAgent - INFO - Created 12 chunks
+2026-06-08 13:40:41,591 - ResearchAgent - INFO - Adding 12 chunks to vector store
+2026-06-08 13:40:47,216 - ResearchAgent - INFO - Successfully got 12 embeddings from API.
+2026-06-08 13:40:47,219 - ResearchAgent - INFO - Successfully added chunks to FAISS index
+2026-06-08 13:40:47,219 - ResearchAgent - INFO - Retrieving relevant context...
+2026-06-08 13:40:47,220 - ResearchAgent - INFO - Retrieving context for query: ayush singh
+2026-06-08 13:40:47,830 - ResearchAgent - INFO - Successfully got 1 embeddings from API.
+2026-06-08 13:40:47,831 - ResearchAgent - INFO - Summarizing findings...
+2026-06-08 13:40:47,832 - ResearchAgent - INFO - Summarizer Agent synthesizing insights for: ayush singh
+2026-06-08 13:40:48,238 - ResearchAgent - WARNING - Model 'mistralai/Mixtral-8x7B-Instruct-v0.1' failed: (Request ID: Root=1-6a267908-554088aa43c5efab79f96c6a;40797937-2bba-421a-9259-97a254baff28)
+
+Bad request:
+{'message': "The requested model 'mistralai/Mixtral-8x7B-Instruct-v0.1' is not a chat model.", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_supported'}. Trying next model in chain…
+2026-06-08 13:40:50,492 - ResearchAgent - INFO - Successfully got response from meta-llama/Meta-Llama-3-8B-Instruct
+2026-06-08 13:40:50,788 - ResearchAgent - WARNING - Model 'mistralai/Mixtral-8x7B-Instruct-v0.1' failed: (Request ID: Root=1-6a26790a-7f43a42c75c0915e7d427c91;b967c644-010d-48f4-93e8-1d934d70195e)
+
+Bad request:
+{'message': "The requested model 'mistralai/Mixtral-8x7B-Instruct-v0.1' is not a chat model.", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_supported'}. Trying next model in chain…
+2026-06-08 13:40:52,954 - ResearchAgent - INFO - Successfully got response from meta-llama/Meta-Llama-3-8B-Instruct
+2026-06-08 13:40:52,954 - ResearchAgent - INFO - Verifying facts...
+2026-06-08 13:40:52,955 - ResearchAgent - INFO - Verifier Agent checking findings for: ayush singh
+2026-06-08 13:40:53,365 - ResearchAgent - WARNING - Model 'mistralai/Mixtral-8x7B-Instruct-v0.1' failed: (Request ID: Root=1-6a26790d-414d7e463ddd036a5210c1c6;c4ba1fc6-09b5-47ee-b9b9-df818fd4cd7d)
+
+Bad request:
+{'message': "The requested model 'mistralai/Mixtral-8x7B-Instruct-v0.1' is not a chat model.", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_supported'}. Trying next model in chain…
+2026-06-08 13:40:56,125 - ResearchAgent - INFO - Successfully got response from meta-llama/Meta-Llama-3-8B-Instruct
+2026-06-08 13:40:56,125 - ResearchAgent - INFO - Generating citations and final report...
+2026-06-08 13:40:56,125 - ResearchAgent - INFO - Citation Agent generating references in APA style
+2026-06-08 13:40:56,126 - ResearchAgent - INFO - Reporter Agent structuring final report for: ayush singh
+2026-06-08 13:40:56,430 - ResearchAgent - WARNING - Model 'mistralai/Mixtral-8x7B-Instruct-v0.1' failed: (Request ID: Root=1-6a267910-46c2810b7b50ff13403f6804;0c224263-8558-49df-b7d8-160371e9da40)
+
+Bad request:
+{'message': "The requested model 'mistralai/Mixtral-8x7B-Instruct-v0.1' is not a chat model.", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_supported'}. Trying next model in chain…
+2026-06-08 13:40:58,275 - ResearchAgent - INFO - Successfully got response from meta-llama/Meta-Llama-3-8B-Instruct
+2026-06-08 13:40:58,682 - ResearchAgent - WARNING - Model 'mistralai/Mixtral-8x7B-Instruct-v0.1' failed: (Request ID: Root=1-6a267912-7de5c727067a130451521f3d;f1ac30ef-19c6-43df-9652-46ee29f3bd12)
+
+Bad request:
+{'message': "The requested model 'mistralai/Mixtral-8x7B-Instruct-v0.1' is not a chat model.", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_supported'}. Trying next model in chain…
+2026-06-08 13:41:00,731 - ResearchAgent - INFO - Successfully got response from meta-llama/Meta-Llama-3-8B-Instruct
+2026-06-08 13:41:00,732 - ResearchAgent - INFO - Research complete
+2026-06-08 13:41:00,744 - ResearchAgent - INFO - Cached research results for query: ayush singh
+2026-06-08 13:43:23,472 - ResearchAgent - INFO - Tavily search client initialised.
+2026-06-08 13:43:23,590 - ResearchAgent - INFO - Starting Merged Multi Research Agent App on port 5000
+2026-06-08 13:44:13,320 - ResearchAgent - INFO - Tavily search client initialised.
+2026-06-08 13:44:13,333 - ResearchAgent - INFO - Starting Merged Multi Research Agent App on port 5000
+2026-06-08 13:45:12,894 - ResearchAgent - INFO - Tavily search client initialised.
+2026-06-08 13:45:12,907 - ResearchAgent - INFO - Starting Merged Multi Research Agent App on port 5000
+2026-06-08 13:46:07,643 - ResearchAgent - INFO - Tavily search client initialised.
+2026-06-08 13:46:07,755 - ResearchAgent - INFO - Starting Merged Multi Research Agent App on port 5000
+2026-06-08 13:46:16,251 - ResearchAgent - INFO - Tavily search client initialised.
+2026-06-08 13:46:53,937 - ResearchAgent - INFO - Tavily search client initialised.
+2026-06-08 13:46:53,961 - ResearchAgent - INFO - Starting Merged Multi Research Agent App on port 5000
+2026-06-08 13:47:57,910 - ResearchAgent - INFO - Tavily search client initialised.
+2026-06-08 13:48:10,302 - ResearchAgent - INFO - Tavily search client initialised.
+2026-06-08 13:48:10,330 - ResearchAgent - INFO - Starting Merged Multi Research Agent App on port 5000
+2026-06-08 13:49:03,586 - ResearchAgent - INFO - Tavily search client initialised.
+2026-06-08 13:49:53,700 - ResearchAgent - INFO - Tavily search client initialised.
+2026-06-08 13:53:29,201 - ResearchAgent - INFO - Tavily search client initialised.
+2026-06-08 13:53:29,233 - ResearchAgent - INFO - Starting Merged Multi Research Agent App on port 5000
+2026-06-08 13:53:55,773 - ResearchAgent - INFO - Tavily search client initialised.
+2026-06-08 13:53:55,784 - ResearchAgent - INFO - Starting Merged Multi Research Agent App on port 5000
+2026-06-08 13:55:11,866 - ResearchAgent - INFO - VectorStore reset — index cleared.
+2026-06-08 13:55:11,870 - ResearchAgent - INFO - [10%] Searching web sources…
+2026-06-08 13:55:11,885 - ResearchAgent - INFO - Research Agent starting search for: emotion detection with text using nlp and deep learning
+2026-06-08 13:55:18,029 - ResearchAgent - INFO - Tavily returned 6 result(s).
+2026-06-08 13:55:18,032 - ResearchAgent - INFO - Research Agent successfully retrieved 6 unique sources.
+2026-06-08 13:55:18,032 - ResearchAgent - INFO - [30%] Ingesting data into vector memory…
+2026-06-08 13:55:18,036 - ResearchAgent - INFO - Splitting 6 documents into chunks
+2026-06-08 13:55:18,071 - ResearchAgent - INFO - Created 163 chunks
+2026-06-08 13:55:18,071 - ResearchAgent - INFO - Adding 163 chunks to vector store.
+2026-06-08 13:55:18,077 - ResearchAgent - INFO - HuggingFace InferenceClient initialised for embeddings (remote API).
+2026-06-08 14:01:43,057 - ResearchAgent - INFO - Successfully got 163 embeddings from API.
+2026-06-08 14:01:43,080 - ResearchAgent - INFO - VectorStore now holds 163 chunks.
+2026-06-08 14:01:43,080 - ResearchAgent - INFO - [50%] Retrieving relevant context…
+2026-06-08 14:01:43,081 - ResearchAgent - INFO - Retrieving top-5 chunks for query: emotion detection with text using nlp and deep learning
+2026-06-08 14:01:44,892 - ResearchAgent - INFO - Successfully got 1 embeddings from API.
+2026-06-08 14:01:44,923 - ResearchAgent - INFO - [65%] Summarising and synthesising findings…
+2026-06-08 14:01:44,924 - ResearchAgent - INFO - Summarizer Agent synthesising findings for: emotion detection with text using nlp and deep learning
+2026-06-08 14:01:44,925 - ResearchAgent - INFO - HuggingFace InferenceClient initialised (remote API mode).
+2026-06-08 14:01:45,404 - ResearchAgent - WARNING - Model 'mistralai/Mixtral-8x7B-Instruct-v0.1' failed: (Request ID: Root=1-6a267df1-6d5a65ce2b1744470eec0a27;23e0d7d3-481e-4493-b732-639ac9528be6)
+
+Bad request:
+{'message': "The requested model 'mistralai/Mixtral-8x7B-Instruct-v0.1' is not a chat model.", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_supported'}. Trying next model in chain…
+2026-06-08 14:01:48,175 - ResearchAgent - INFO - Successfully got response from meta-llama/Meta-Llama-3-8B-Instruct
+2026-06-08 14:01:48,176 - ResearchAgent - INFO - Summarizer: summary generated.
+2026-06-08 14:01:48,472 - ResearchAgent - WARNING - Model 'mistralai/Mixtral-8x7B-Instruct-v0.1' failed: (Request ID: Root=1-6a267df4-08a662ff764b669c275c397d;d35cb403-207e-4efa-891c-5c46ac958d91)
+
+Bad request:
+{'message': "The requested model 'mistralai/Mixtral-8x7B-Instruct-v0.1' is not a chat model.", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_supported'}. Trying next model in chain…
+2026-06-08 14:01:49,807 - ResearchAgent - INFO - Successfully got response from meta-llama/Meta-Llama-3-8B-Instruct
+2026-06-08 14:01:49,808 - ResearchAgent - INFO - Summarizer: extracted 6 insights.
+2026-06-08 14:01:49,809 - ResearchAgent - INFO - [80%] Verifying and fact-checking…
+2026-06-08 14:01:49,810 - ResearchAgent - INFO - Verifier Agent checking findings for: emotion detection with text using nlp and deep learning
+2026-06-08 14:01:50,217 - ResearchAgent - WARNING - Model 'mistralai/Mixtral-8x7B-Instruct-v0.1' failed: (Request ID: Root=1-6a267df6-566d0c6a6fe597cb1d53d705;ab3ae6bc-e9f5-4507-b3b9-2aaa7c95fc28)
+
+Bad request:
+{'message': "The requested model 'mistralai/Mixtral-8x7B-Instruct-v0.1' is not a chat model.", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_supported'}. Trying next model in chain…
+2026-06-08 14:01:52,264 - ResearchAgent - INFO - Successfully got response from meta-llama/Meta-Llama-3-8B-Instruct
+2026-06-08 14:01:52,265 - ResearchAgent - INFO - Verifier: confidence score = 80
+2026-06-08 14:01:52,266 - ResearchAgent - INFO - [90%] Generating citations…
+2026-06-08 14:01:52,266 - ResearchAgent - INFO - Citation Agent generating references in APA style
+2026-06-08 14:01:52,267 - ResearchAgent - INFO - [95%] Writing final report…
+2026-06-08 14:01:52,267 - ResearchAgent - INFO - Reporter Agent building final report for: emotion detection with text using nlp and deep learning
+2026-06-08 14:01:52,677 - ResearchAgent - WARNING - Model 'mistralai/Mixtral-8x7B-Instruct-v0.1' failed: (Request ID: Root=1-6a267df8-3b253ef623b5f083053ccaca;b634a7fe-4162-425b-b855-b8ca21bf50ed)
+
+Bad request:
+{'message': "The requested model 'mistralai/Mixtral-8x7B-Instruct-v0.1' is not a chat model.", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_supported'}. Trying next model in chain…
+2026-06-08 14:01:54,927 - ResearchAgent - INFO - Successfully got response from meta-llama/Meta-Llama-3-8B-Instruct
+2026-06-08 14:01:55,341 - ResearchAgent - WARNING - Model 'mistralai/Mixtral-8x7B-Instruct-v0.1' failed: (Request ID: Root=1-6a267dfb-211f3f7c778b474b1af07d83;fa1eda6c-7e92-4ae7-9852-6929fcd39a6d)
+
+Bad request:
+{'message': "The requested model 'mistralai/Mixtral-8x7B-Instruct-v0.1' is not a chat model.", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_supported'}. Trying next model in chain…
+2026-06-08 14:01:57,599 - ResearchAgent - INFO - Successfully got response from meta-llama/Meta-Llama-3-8B-Instruct
+2026-06-08 14:01:57,998 - ResearchAgent - WARNING - Model 'mistralai/Mixtral-8x7B-Instruct-v0.1' failed: (Request ID: Root=1-6a267dfe-6184873232b3621a29579bdd;74b26739-1e4e-469d-a0fa-15615135d14e)
+
+Bad request:
+{'message': "The requested model 'mistralai/Mixtral-8x7B-Instruct-v0.1' is not a chat model.", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_supported'}. Trying next model in chain…
+2026-06-08 14:01:59,827 - ResearchAgent - INFO - Successfully got response from meta-llama/Meta-Llama-3-8B-Instruct
+2026-06-08 14:01:59,827 - ResearchAgent - INFO - Reporter: final report assembled.
+2026-06-08 14:01:59,828 - ResearchAgent - INFO - [100%] Research complete
+2026-06-08 14:01:59,996 - ResearchAgent - INFO - Cached research results for query: emotion detection with text using nlp and deep learning
+2026-06-08 14:02:58,686 - ResearchAgent - INFO - VectorStore reset — index cleared.
+2026-06-08 14:02:58,689 - ResearchAgent - INFO - [10%] Searching web sources…
+2026-06-08 14:02:58,689 - ResearchAgent - INFO - Research Agent starting search for: social media
+2026-06-08 14:03:06,616 - ResearchAgent - INFO - Tavily returned 6 result(s).
+2026-06-08 14:03:06,617 - ResearchAgent - INFO - Research Agent successfully retrieved 6 unique sources.
+2026-06-08 14:03:06,618 - ResearchAgent - INFO - [30%] Ingesting data into vector memory…
+2026-06-08 14:03:06,618 - ResearchAgent - INFO - Splitting 6 documents into chunks
+2026-06-08 14:03:06,788 - ResearchAgent - INFO - Created 676 chunks
+2026-06-08 14:03:06,789 - ResearchAgent - INFO - Adding 676 chunks to vector store.
+2026-06-08 14:10:55,952 - ResearchAgent - INFO - Successfully got 676 embeddings from API.
+2026-06-08 14:10:55,990 - ResearchAgent - INFO - VectorStore now holds 676 chunks.
+2026-06-08 14:10:55,991 - ResearchAgent - INFO - [50%] Retrieving relevant context…
+2026-06-08 14:10:55,991 - ResearchAgent - INFO - Retrieving top-5 chunks for query: social media
+2026-06-08 14:10:56,332 - ResearchAgent - INFO - Successfully got 1 embeddings from API.
+2026-06-08 14:10:56,337 - ResearchAgent - INFO - [65%] Summarising and synthesising findings…
+2026-06-08 14:10:56,353 - ResearchAgent - INFO - Summarizer Agent synthesising findings for: social media
+2026-06-08 14:10:56,830 - ResearchAgent - WARNING - Model 'mistralai/Mixtral-8x7B-Instruct-v0.1' failed: (Request ID: Root=1-6a268018-2ba155a10f8403b4697bf3e2;3e6cda0e-3ea3-4f42-a063-726753abbf19)
+
+Bad request:
+{'message': "The requested model 'mistralai/Mixtral-8x7B-Instruct-v0.1' is not a chat model.", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_supported'}. Trying next model in chain…
+2026-06-08 14:10:59,773 - ResearchAgent - INFO - Successfully got response from meta-llama/Meta-Llama-3-8B-Instruct
+2026-06-08 14:10:59,774 - ResearchAgent - INFO - Summarizer: summary generated.
+2026-06-08 14:11:00,106 - ResearchAgent - WARNING - Model 'mistralai/Mixtral-8x7B-Instruct-v0.1' failed: (Request ID: Root=1-6a26801c-628f781d71625ef41eac2f05;687de72f-e6db-4ac2-bce9-ba3e377f8e54)
+
+Bad request:
+{'message': "The requested model 'mistralai/Mixtral-8x7B-Instruct-v0.1' is not a chat model.", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_supported'}. Trying next model in chain…
+2026-06-08 14:11:01,538 - ResearchAgent - INFO - Successfully got response from meta-llama/Meta-Llama-3-8B-Instruct
+2026-06-08 14:11:01,539 - ResearchAgent - INFO - Summarizer: extracted 6 insights.
+2026-06-08 14:11:01,540 - ResearchAgent - INFO - [80%] Verifying and fact-checking…
+2026-06-08 14:11:01,540 - ResearchAgent - INFO - Verifier Agent checking findings for: social media
+2026-06-08 14:11:01,829 - ResearchAgent - WARNING - Model 'mistralai/Mixtral-8x7B-Instruct-v0.1' failed: (Request ID: Root=1-6a26801d-6840d3947c875ca427ae4002;a44705b9-430d-494d-a611-33df2c9bdd17)
+
+Bad request:
+{'message': "The requested model 'mistralai/Mixtral-8x7B-Instruct-v0.1' is not a chat model.", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_supported'}. Trying next model in chain…
+2026-06-08 14:11:03,591 - ResearchAgent - INFO - Successfully got response from meta-llama/Meta-Llama-3-8B-Instruct
+2026-06-08 14:11:03,592 - ResearchAgent - INFO - Verifier: confidence score = 85
+2026-06-08 14:11:03,593 - ResearchAgent - INFO - [90%] Generating citations…
+2026-06-08 14:11:03,593 - ResearchAgent - INFO - Citation Agent generating references in APA style
+2026-06-08 14:11:03,594 - ResearchAgent - INFO - [95%] Writing final report…
+2026-06-08 14:11:03,594 - ResearchAgent - INFO - Reporter Agent building final report for: social media
+2026-06-08 14:11:03,996 - ResearchAgent - WARNING - Model 'mistralai/Mixtral-8x7B-Instruct-v0.1' failed: (Request ID: Root=1-6a268020-7f23eed27d511373618a6909;6bc49836-1b31-4c14-8124-2194f783c2fe)
+
+Bad request:
+{'message': "The requested model 'mistralai/Mixtral-8x7B-Instruct-v0.1' is not a chat model.", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_supported'}. Trying next model in chain…
+2026-06-08 14:11:06,050 - ResearchAgent - INFO - Successfully got response from meta-llama/Meta-Llama-3-8B-Instruct
+2026-06-08 14:11:06,453 - ResearchAgent - WARNING - Model 'mistralai/Mixtral-8x7B-Instruct-v0.1' failed: (Request ID: Root=1-6a268022-2a9c361e6db3a31a7cf75807;dfc09cc0-3359-46b2-abf4-2773cc8ef172)
+
+Bad request:
+{'message': "The requested model 'mistralai/Mixtral-8x7B-Instruct-v0.1' is not a chat model.", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_supported'}. Trying next model in chain…
+2026-06-08 14:11:08,502 - ResearchAgent - INFO - Successfully got response from meta-llama/Meta-Llama-3-8B-Instruct
+2026-06-08 14:11:08,911 - ResearchAgent - WARNING - Model 'mistralai/Mixtral-8x7B-Instruct-v0.1' failed: (Request ID: Root=1-6a268024-7b73bdd50a6039685fb67ec5;a09f63df-571d-4d45-9cbe-5ae173787746)
+
+Bad request:
+{'message': "The requested model 'mistralai/Mixtral-8x7B-Instruct-v0.1' is not a chat model.", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_supported'}. Trying next model in chain…
+2026-06-08 14:11:10,564 - ResearchAgent - INFO - Successfully got response from meta-llama/Meta-Llama-3-8B-Instruct
+2026-06-08 14:11:10,565 - ResearchAgent - INFO - Reporter: final report assembled.
+2026-06-08 14:11:10,565 - ResearchAgent - INFO - [100%] Research complete
+2026-06-08 14:11:10,579 - ResearchAgent - INFO - Cached research results for query: social media
