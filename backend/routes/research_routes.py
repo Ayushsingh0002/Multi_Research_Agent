@@ -20,7 +20,10 @@ latest_research = {}
 @research_bp.route('/research', methods=['POST'])
 def start_research():
     data = request.get_json(silent=True) or {}
-    topic = data.get('topic', '').strip()
+    topic = data.get('topic', '') if isinstance(data, dict) else ''
+    if not isinstance(topic, str) or len(topic) > 500:
+        return jsonify({'error': 'Invalid topic'}), 400
+    topic = topic.strip()
     use_cache = data.get('use_cache', True)
 
     if not topic:
@@ -116,8 +119,11 @@ def upload_pdf():
     file = request.files['file']
     if not file.filename:
         return jsonify({"error": "No selected file"}), 400
-    file_path = PDFService.save_uploaded_file(file)
-    return jsonify({"message": "File uploaded successfully", "path": file_path}), 200
+    try:
+        file_path = PDFService.save_uploaded_file(file)
+    except ValueError as exc:
+        return jsonify({'error': str(exc)}), 400
+    return jsonify({'message': 'File uploaded successfully', 'filename': os.path.basename(file_path)}), 200
 
 
 # ─── Download Report ──────────────────────────────────────────────────────────
@@ -129,7 +135,10 @@ def get_report():
         return jsonify({"error": "No research data available. Run research first."}), 404
 
     report_data = latest_research['data'].get('report', {})
-    topic = latest_research['data'].get('topic', 'report').replace(' ', '_')
+    from werkzeug.utils import secure_filename
+    topic = secure_filename(latest_research['data'].get('topic', 'report')) or 'report'
+    if format_type not in ('pdf', 'docx'):
+        return jsonify({'error': 'Unsupported report format'}), 400
 
     if format_type == 'pdf':
         output_path = os.path.join(Config.MEMORY_DIR, f"{topic}_report.pdf")
