@@ -240,7 +240,7 @@ function renderResults(data) {
     // ── Confidence badge ──────────────────────────────────────────────────
     const conf = document.getElementById('confidenceScore');
     if (conf) {
-        conf.textContent = confidence + '%';
+        conf.textContent = data.confidence == null ? 'Unrated' : confidence + '%';
         conf.className = 'badge ' + (
             confidence >= 80 ? 'bg-success-soft text-success' :
             confidence >= 60 ? 'bg-warning-soft text-warning' :
