@@ -5,3 +5,9 @@ venv/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+backend/logs/*.log
+backend/memory/cache/
+backend/memory/research_memory/
+backend/memory/uploads/
+.pytest_cache/

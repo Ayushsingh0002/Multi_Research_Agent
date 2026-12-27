@@ -9,6 +9,7 @@ quota exceeded, network issue, model temporarily unavailable).
 """
 
 import numpy as np
+import os
 from huggingface_hub import InferenceClient
 from backend.utils.config import Config
 from backend.utils.logger import logger
@@ -40,7 +41,7 @@ class EmbeddingModel:
                     "HUGGINGFACE_TOKEN is not set. "
                     "Add it to your .env file and restart the app."
                 )
-            self._client = InferenceClient(token=token)
+            self._client = InferenceClient(token=token, timeout=30)
             logger.info("HuggingFace InferenceClient initialised for embeddings (remote API).")
         return self._client
 
@@ -127,6 +128,8 @@ class EmbeddingModel:
                 return embeddings
 
             except Exception as exc:
+                if os.getenv("REMOTE_EMBEDDINGS_ONLY") == "1":
+                    raise RuntimeError("Remote embeddings unavailable") from exc
                 logger.warning(
                     f"HF Inference API embedding failed: {exc}. "
                     "Switching to local sentence-transformers fallback."

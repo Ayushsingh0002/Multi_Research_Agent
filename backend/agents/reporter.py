@@ -27,7 +27,7 @@ class ReporterAgent:
         self.llm = LLMLoader()
 
     def run(self, topic: str, summary: str, insights: list, citations: list) -> dict:
-        logger.info(f"Reporter: assembling report for '{topic}'")
+        logger.info("Reporter: assembling report")
 
         insights_block = "\n".join(f"- {i}" for i in insights) if insights else "- See findings below."
 

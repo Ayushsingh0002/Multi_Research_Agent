@@ -79,7 +79,11 @@ async function pollStatus() {
         updateStatusBadge(data.status || 'Idle', data.progress > 0 && data.progress < 100 ? 'primary' : 'success');
         updateAgentCards(data);
 
-        if (data.progress === 100) {
+        if ((data.status || "").startsWith("Error:")) {
+            setResearchingState(false);
+            showError(data.status);
+            clearInterval(pollTimer);
+        } else if (data.progress === 100) {
             setResearchingState(false);
             fetchAndRenderResults();
             clearInterval(pollTimer);
@@ -162,6 +166,12 @@ function setResearchingState(state) {
     sels.forEach(s => s.disabled = state);
 }
 
+function safeSourceUrl(value) {
+    try {
+        const url = new URL(value);
+        return ["https:", "http:"].includes(url.protocol) ? url.href : "#";
+    } catch { return "#"; }
+}
 function renderResults(data) {
     const section = document.getElementById('resultsSection');
     if (!section || !data) return;
@@ -245,7 +255,7 @@ function renderResults(data) {
             ? sources.map(s =>
                 `<li class="mb-2">
                    <i class="fas fa-external-link-alt me-2 text-primary small"></i>
-                   <a href="${escHtml(s.url || '#')}" target="_blank" rel="noopener"
+                   <a href="${escHtml(safeSourceUrl(s.url))}" target="_blank" rel="noopener"
                       class="text-white text-decoration-none small">${escHtml(s.title || s.url || 'Source')}</a>
                  </li>`
               ).join('')
@@ -360,13 +370,19 @@ function renderHistoryList() {
     }
     list.innerHTML = history.map(h => `
         <div class="history-item d-flex align-items-center justify-content-between p-2 rounded mb-1 cursor-pointer"
-             onclick="loadHistoryTopic('${escHtml(h.topic)}')">
+             data-topic="${escHtml(h.topic)}" role="button" tabindex="0">
             <div class="overflow-hidden me-2">
                 <div class="text-white small fw-semibold text-truncate">${escHtml(h.topic)}</div>
                 <div class="text-white opacity-50" style="font-size:0.7rem">${formatDate(h.timestamp)}</div>
             </div>
             <i class="fas fa-chevron-right text-primary opacity-50 flex-shrink-0"></i>
         </div>`).join('');
+    list.querySelectorAll('[data-topic]').forEach(item => {
+        item.addEventListener('click', () => loadHistoryTopic(item.dataset.topic));
+        item.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); loadHistoryTopic(item.dataset.topic); }
+        });
+    });
 }
 
 function loadHistoryTopic(topic) {

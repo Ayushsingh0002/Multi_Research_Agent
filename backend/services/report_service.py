@@ -7,6 +7,7 @@ DOCX: python-docx with matching section structure.
 """
 
 import os
+from xml.sax.saxutils import escape
 from datetime import datetime
 from backend.utils.config import Config
 from backend.utils.logger import logger
@@ -151,12 +152,12 @@ def _section(story, styles, number: str, heading: str, content, is_list=False):
     if is_list:
         items = _split_items(content)
         for item in items:
-            story.append(Paragraph(f"• {item}", styles["bullet"]))
+            story.append(Paragraph(f"• {escape(item)}", styles["bullet"]))
     else:
         for para in _safe(content).split("\n\n"):
             para = para.strip()
             if para:
-                story.append(Paragraph(para, styles["body"]))
+                story.append(Paragraph(escape(para), styles["body"]))
 
     story.append(Spacer(1, 8))
 
@@ -181,7 +182,7 @@ class ReportService:
 
             # ── Cover page ─────────────────────────────────────────────────
             story.append(Spacer(1, 3 * cm))
-            story.append(Paragraph(title, styles["cover_title"]))
+            story.append(Paragraph(escape(title), styles["cover_title"]))
             story.append(Spacer(1, 0.4 * cm))
             story.append(HRFlowable(width="60%", thickness=2,
                                      color=colors.HexColor("#4361ee"),
@@ -195,7 +196,7 @@ class ReportService:
                 styles["cover_meta"],
             ))
             story.append(Paragraph(
-                f"Powered by Mixtral-8x7B · Tavily Search · RAG Pipeline",
+                f"AI-assisted research · Web search · RAG pipeline",
                 styles["cover_meta"],
             ))
             story.append(PageBreak())
@@ -206,7 +207,7 @@ class ReportService:
                 story.append(Paragraph("Abstract", styles["section_heading"]))
                 story.append(HRFlowable(width="100%", thickness=0.5,
                                          color=colors.HexColor("#e2e8f0"), spaceAfter=6))
-                story.append(Paragraph(abstract, styles["body"]))
+                story.append(Paragraph(escape(abstract), styles["body"]))
                 story.append(Spacer(1, 12))
 
             # ── Report sections ────────────────────────────────────────────
@@ -234,7 +235,7 @@ class ReportService:
                 story.append(HRFlowable(width="100%", thickness=0.5,
                                          color=colors.HexColor("#e2e8f0"), spaceAfter=6))
                 for idx, ref in enumerate(refs, 1):
-                    story.append(Paragraph(f"[{idx}] {ref}", styles["ref"]))
+                    story.append(Paragraph(f"[{idx}] {escape(ref)}", styles["ref"]))
 
             doc.build(story, onFirstPage=tpl.on_page, onLaterPages=tpl.on_page)
             logger.info(f"PDF saved: {output_path}")

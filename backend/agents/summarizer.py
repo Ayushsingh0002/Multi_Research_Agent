@@ -11,7 +11,7 @@ class SummarizerAgent:
         self.llm = LLMLoader()
 
     def run(self, topic: str, context: str) -> str:
-        logger.info(f"Summarizer: synthesising findings for '{topic}'")
+        logger.info("Summarizer: synthesising findings")
 
         # Trim context to avoid token overflow
         ctx = context[:_MAX_CONTEXT_CHARS]

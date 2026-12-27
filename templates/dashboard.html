@@ -26,9 +26,9 @@
                         <i class="fas fa-cog me-2"></i>Settings
                     </a>
 
-                    <a class="nav-link rounded p-2 text-danger" href="{{ url_for('reset_research') }}">
+                    <form method="post" action="{{ url_for('reset_research') }}"><button class="nav-link rounded p-2 text-danger btn btn-link" type="submit">
                         <i class="fas fa-undo me-2"></i>Reset System
-                    </a>
+                    </button></form>
                 </nav>
             </div>
         </div>
@@ -196,7 +196,7 @@
                                 </h5>
                                 <p id="aiSummary" class="text-white opacity-75 small mb-2"></p>
                                 <div class="d-flex align-items-center gap-2">
-                                    <small class="text-white opacity-50">Confidence:</small>
+                                    <small class="text-white opacity-50">AI confidence estimate:</small>
                                     <span id="confidenceScore" class="badge bg-success-soft text-success">–</span>
                                 </div>
                             </div>

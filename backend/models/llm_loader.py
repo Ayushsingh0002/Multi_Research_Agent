@@ -33,7 +33,7 @@ class LLMLoader:
                 raise ValueError(
                     "HUGGINGFACE_TOKEN is not set. Add it to .env and restart."
                 )
-            self._client = InferenceClient(token=token)
+            self._client = InferenceClient(token=token, timeout=30)
             logger.info("HuggingFace InferenceClient initialised (remote API).")
         return self._client
 
@@ -84,18 +84,17 @@ class LLMLoader:
                 result = self._call_model(
                     model_id, system_prompt, user_prompt, max_new_tokens=max_length
                 )
+                if not result:
+                    raise RuntimeError("Empty model response")
                 self._active_model = model_id
                 logger.info(f"Response received from {model_id}")
                 return result
             except Exception as exc:
-                logger.warning(f"Model '{model_id}' failed: {exc}. Trying next…")
+                logger.warning("Inference model failed; trying next.")
                 last_error = exc
 
-        logger.error(f"All models failed. Last error: {last_error}")
-        return (
-            "Unable to generate a response. "
-            "All HuggingFace Inference API models are currently unavailable."
-        )
+        logger.error("All inference models failed.")
+        raise RuntimeError("Research provider unavailable") from last_error
 
     @property
     def active_model(self) -> str | None:

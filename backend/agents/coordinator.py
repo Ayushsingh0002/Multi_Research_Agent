@@ -34,13 +34,7 @@ class CoordinatorAgent:
             search_results = self.researcher.run(topic)
 
             if not search_results:
-                logger.warning("No search results — using placeholder.")
-                search_results = [{
-                    "title":   "No sources found",
-                    "url":     "#",
-                    "content": f"No information could be retrieved for '{topic}'.",
-                    "author":  "",
-                }]
+                raise RuntimeError("No live sources available; try again later.")
 
             # ── 2. Ingest into Vector Store ────────────────────────────────
             self._update("Ingesting data into vector memory…", 30)

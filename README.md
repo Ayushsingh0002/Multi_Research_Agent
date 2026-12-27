@@ -43,3 +43,9 @@ A professional, modular AI research system where multiple agents (Coordinator, R
 - **Backend**: Flask, LangChain, PyTorch
 - **AI**: HuggingFace Transformers, FAISS
 - **Frontend**: Bootstrap 5, Jinja2, Dark Mode CSS
+
+## Deployment limitations
+The research workflow runs one job at a time in a single long-lived Python process. Results are session-owned and only the most recent job is retained; a restart clears results. Do not use a serverless/multi-worker deployment for this workflow. A configured Hugging Face token, supported model availability, and sufficient CPU/RAM are required to run live research. PDF upload is disabled until document ingestion is implemented.
+
+### Free hosted service (Render)
+Use a Python Web Service configured with `pip install -r requirements-hosted.txt` and `gunicorn --workers 1 --threads 4 --bind 0.0.0.0:$PORT app:app`. Configure PUBLIC_DEMO=1, REMOTE_EMBEDDINGS_ONLY=1, a generated SECRET_KEY, and your own HUGGINGFACE_TOKEN (free quota only). TAVILY_API_KEY is optional. Local model downloads are disabled in the hosted configuration to conserve RAM. Provider model availability and free-tier quota must be verified before publishing.
