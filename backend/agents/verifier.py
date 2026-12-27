@@ -8,7 +8,7 @@ class VerifierAgent:
         self.llm = LLMLoader()
 
     def run(self, topic: str, findings: str) -> dict:
-        logger.info(f"Verifier: fact-checking findings for '{topic}'")
+        logger.info("Verifier: reviewing findings")
 
         system = (
             "You are a rigorous fact-checking assistant. "
@@ -35,7 +35,7 @@ class VerifierAgent:
 
     @staticmethod
     def _parse(raw: str, fallback: str) -> tuple:
-        confidence = 78  # default
+        confidence = 0  # unknown if model does not report a score
         verified   = raw.strip()
 
         match = re.search(r"CONFIDENCE[:\s]+(\d{1,3})", raw, re.IGNORECASE)
