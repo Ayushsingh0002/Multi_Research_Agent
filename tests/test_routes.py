@@ -35,3 +35,11 @@ def test_single_job_and_session_isolation(monkeypatch):
     assert a.get('/api/result').json['topic'] == 'Private topic'
     assert b.get('/api/result').status_code == 404
     assert b.get('/api/report').status_code == 404
+
+def test_pdf_and_docx_markup(tmp_path):
+    from backend.services.report_service import ReportService
+    report = {'title':'A < B & C', 'abstract':'Literal <unknown> and &', 'insights':['x < y'], 'references':['https://example.org/?q=a&b=c']}
+    pdf = str(tmp_path / 'report.pdf')
+    docx = str(tmp_path / 'report.docx')
+    assert ReportService.generate_pdf(report,pdf) == pdf
+    assert ReportService.generate_docx(report,docx) == docx

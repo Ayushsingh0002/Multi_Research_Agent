@@ -6,7 +6,7 @@ class ResearchAgent:
         self.search_service = WebSearchService()
 
     def run(self, topic):
-        logger.info(f"Research Agent starting search for: {topic}")
+        logger.info("Research Agent starting search")
         raw_results = self.search_service.search(topic)
         
         if not raw_results:

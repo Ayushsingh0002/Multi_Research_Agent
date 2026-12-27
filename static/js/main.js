@@ -79,7 +79,11 @@ async function pollStatus() {
         updateStatusBadge(data.status || 'Idle', data.progress > 0 && data.progress < 100 ? 'primary' : 'success');
         updateAgentCards(data);
 
-        if (data.progress === 100) {
+        if ((data.status || "").startsWith("Error:")) {
+            setResearchingState(false);
+            showError(data.status);
+            clearInterval(pollTimer);
+        } else if (data.progress === 100) {
             setResearchingState(false);
             fetchAndRenderResults();
             clearInterval(pollTimer);

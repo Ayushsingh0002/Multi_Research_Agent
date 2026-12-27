@@ -33,7 +33,7 @@ class LLMLoader:
                 raise ValueError(
                     "HUGGINGFACE_TOKEN is not set. Add it to .env and restart."
                 )
-            self._client = InferenceClient(token=token)
+            self._client = InferenceClient(token=token, timeout=30)
             logger.info("HuggingFace InferenceClient initialised (remote API).")
         return self._client
 

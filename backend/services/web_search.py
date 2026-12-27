@@ -49,7 +49,7 @@ class WebSearchService:
     # ── Public ───────────────────────────────────────────────────────────────
     def search(self, query: str, max_results: int = None) -> list:
         max_results = max_results or Config.MAX_SEARCH_RESULTS
-        logger.info(f"Searching: '{query}' | max={max_results}")
+        logger.info(f"Searching web | max={max_results}")
 
         results = []
         if self._tavily:
@@ -58,7 +58,7 @@ class WebSearchService:
             logger.warning("Tavily returned nothing — using DuckDuckGo.")
             results = self._ddg_search(query, max_results)
         if not results:
-            results = self._stub(query)
+            logger.warning("All search providers failed; no sources available.")
 
         logger.info(f"Search complete — {len(results)} source(s) retrieved.")
         return results
