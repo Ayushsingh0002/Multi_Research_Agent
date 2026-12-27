@@ -1,4 +1,6 @@
 import os
+from uuid import uuid4
+from werkzeug.utils import secure_filename
 from backend.rag.document_loader import DocumentLoader
 from backend.utils.config import Config
 from backend.utils.logger import logger
@@ -23,7 +25,11 @@ class PDFService:
 
     @staticmethod
     def save_uploaded_file(file):
-        filename = file.filename
+        filename = secure_filename(file.filename or '')
+        if not filename.lower().endswith('.pdf') or file.stream.read(5) != b'%PDF-':
+            raise ValueError('Invalid PDF file')
+        file.stream.seek(0)
+        filename = f'{uuid4().hex}_{filename}'
         upload_path = os.path.join(Config.UPLOAD_DIR, filename)
         file.save(upload_path)
         return upload_path
