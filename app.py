@@ -8,7 +8,7 @@ import os
 def create_app():
     app = Flask(__name__)
     app.secret_key = Config.SECRET_KEY
-    CORS(app) # Enable CORS for API routes
+    app.config['MAX_CONTENT_LENGTH'] = 10 * 1024 * 1024
     
     # Load configuration
     app.config.from_object(Config)
@@ -109,4 +109,4 @@ if __name__ == "__main__":
     app = create_app()
     port = int(os.environ.get("PORT", 5000))
     logger.info(f"Starting Merged Multi Research Agent App on port {port}")
-    app.run(host='0.0.0.0', port=port, debug=True)
+    app.run(host='0.0.0.0', port=port, debug=False)
