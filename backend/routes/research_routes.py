@@ -1,157 +1,146 @@
-from flask import Blueprint, request, jsonify, send_file
-from backend.agents.coordinator import CoordinatorAgent
-from backend.services.pdf_service import PDFService
-from backend.services.report_service import ReportService
-from backend.services.cache_service import CacheService
-from backend.utils.logger import logger
+from flask import Blueprint, request, jsonify, send_file, session
 from backend.utils.config import Config
+from backend.utils.logger import logger
+from werkzeug.utils import secure_filename
+import io
 import os
+import secrets
+import tempfile
 import threading
 
 research_bp = Blueprint('research', __name__)
-coordinator = CoordinatorAgent()
-cache_service = CacheService()
-
-# In-memory store for the latest completed research result
-latest_research = {}
+_lock = threading.Lock()
+_job = {"owner": None, "running": False, "status": "Idle", "result": None, "agent": None}
 
 
-# ─── Start Research ───────────────────────────────────────────────────────────
+def owner():
+    if not session.get("research_owner"):
+        session["research_owner"] = secrets.token_hex(24)
+    return session["research_owner"]
+
+
+def make_coordinator():
+    from backend.agents.coordinator import CoordinatorAgent
+    return CoordinatorAgent()
+
+
+def current_status():
+    key = owner()
+    with _lock:
+        if _job["owner"] != key:
+            return {"status": "Idle", "progress": 0}
+        if _job["running"] and _job["agent"] is not None:
+            return _job["agent"].get_status()
+        return {"status": _job["status"], "progress": 100 if _job["result"] is not None else 0}
+
+
+def launch_research(topic):
+    if not isinstance(topic, str) or not topic.strip() or len(topic) > 500:
+        return {"error": "Enter a topic of 1–500 characters."}, 400
+    if not Config.HUGGINGFACE_TOKEN:
+        return {"error": "Research provider is not configured."}, 503
+    key = owner()
+    topic = topic.strip()
+    with _lock:
+        if _job["running"]:
+            return {"error": "A research job is already running. Try again shortly."}, 409
+        _job.update(owner=key, running=True, result=None, agent=None, status="Starting…")
+    max_results = session.get("max_results", Config.MAX_SEARCH_RESULTS)
+
+    def worker():
+        old_max = Config.MAX_SEARCH_RESULTS
+        try:
+            Config.MAX_SEARCH_RESULTS = max_results
+            agent = make_coordinator()
+            with _lock:
+                _job["agent"] = agent
+            result = agent.run_research_workflow(topic)
+            with _lock:
+                _job.update(result=result, status="Research complete")
+        except Exception:
+            logger.exception("Research job failed")
+            with _lock:
+                _job["status"] = "Error: research failed. Please try again."
+        finally:
+            Config.MAX_SEARCH_RESULTS = old_max
+            with _lock:
+                _job.update(running=False, agent=None)
+
+    threading.Thread(target=worker, daemon=True).start()
+    session["topic"] = topic
+    return {"message": "Research started", "topic": topic}, 202
+
+
 @research_bp.route('/research', methods=['POST'])
 def start_research():
-    data = request.get_json(silent=True) or {}
-    topic = data.get('topic', '') if isinstance(data, dict) else ''
-    if not isinstance(topic, str) or len(topic) > 500:
-        return jsonify({'error': 'Invalid topic'}), 400
-    topic = topic.strip()
-    use_cache = data.get('use_cache', True)
-
-    if not topic:
-        return jsonify({"error": "Topic is required"}), 400
-
-    # Return cached result immediately if available
-    if use_cache:
-        cached = cache_service.get_cached_research(topic)
-        if cached:
-            latest_research['data'] = cached
-            logger.info(f"Cache hit for topic: {topic}")
-            return jsonify({"message": "Research retrieved from cache", "data": cached}), 200
-
-    # Reset coordinator state for a fresh run
-    coordinator.status = "Starting…"
-    coordinator.progress = 0
-
-    def background_research(t):
-        try:
-            result = coordinator.run_research_workflow(t)
-            latest_research['data'] = result
-            cache_service.cache_research(t, result)
-        except Exception as e:
-            logger.error(f"Background research failed: {e}")
-            coordinator.status = f"Error: {e}"
-            coordinator.progress = 0
-
-    thread = threading.Thread(target=background_research, args=(topic,), daemon=True)
-    thread.start()
-
-    return jsonify({"message": "Research started", "topic": topic}), 202
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify(error="JSON object required"), 400
+    result, status = launch_research(data.get("topic"))
+    return jsonify(result), status
 
 
-# ─── Status Polling ───────────────────────────────────────────────────────────
-@research_bp.route('/status', methods=['GET'])
+@research_bp.route('/status')
 def get_status():
-    return jsonify(coordinator.get_status()), 200
+    return jsonify(current_status())
 
 
-# ─── Latest Result ────────────────────────────────────────────────────────────
-@research_bp.route('/result', methods=['GET'])
+def own_result():
+    key = owner()
+    with _lock:
+        return _job["result"] if _job["owner"] == key and not _job["running"] else None
+
+
+@research_bp.route('/result')
 def get_result():
-    if 'data' not in latest_research:
-        return jsonify({"error": "No research result available yet."}), 404
-
-    result = latest_research['data']
-
-    # Sources come directly from coordinator output (real titles + URLs)
-    sources = result.get("sources", [])
-
-    # Fallback: parse from citations if sources list missing
-    if not sources:
-        refs = result.get("report", {}).get("references", [])
-        for r in (refs if isinstance(refs, list) else []):
-            if isinstance(r, str):
-                sources.append({"title": r, "url": "#"})
-            elif isinstance(r, dict):
-                sources.append(r)
-
-    return jsonify({
-        "topic":      result.get("topic", ""),
-        "report":     result.get("report", {}),
-        "confidence": result.get("confidence", 0),
-        "sources":    sources,
-    }), 200
+    result = own_result()
+    if result is None:
+        return jsonify(error="No research result available yet."), 404
+    return jsonify(result)
 
 
-# ─── Settings ─────────────────────────────────────────────────────────────────
 @research_bp.route('/settings', methods=['POST'])
 def update_settings():
-    """
-    Applies runtime settings from the frontend.
-    Currently supports: maxResults (applied to Config at runtime).
-    Model selection is handled by the fallback chain in LLMLoader.
-    """
-    data = request.get_json(silent=True) or {}
-    max_results = data.get('maxResults')
-    if max_results:
-        try:
-            Config.MAX_SEARCH_RESULTS = int(max_results)
-            logger.info(f"Settings updated: MAX_SEARCH_RESULTS={Config.MAX_SEARCH_RESULTS}")
-        except (ValueError, TypeError):
-            return jsonify({"error": "Invalid maxResults value"}), 400
-
-    return jsonify({"message": "Settings updated successfully"}), 200
+    data = request.get_json(silent=True)
+    try:
+        value = int(data.get("maxResults")) if isinstance(data, dict) else 0
+        if not 1 <= value <= 10:
+            raise ValueError
+    except (TypeError, ValueError):
+        return jsonify(error="maxResults must be between 1 and 10."), 400
+    session["max_results"] = value
+    return jsonify(message="Settings updated successfully")
 
 
-# ─── Upload PDF ───────────────────────────────────────────────────────────────
 @research_bp.route('/upload-pdf', methods=['POST'])
 def upload_pdf():
-    if 'file' not in request.files:
-        return jsonify({"error": "No file part"}), 400
-    file = request.files['file']
-    if not file.filename:
-        return jsonify({"error": "No selected file"}), 400
-    try:
-        file_path = PDFService.save_uploaded_file(file)
-    except ValueError as exc:
-        return jsonify({'error': str(exc)}), 400
-    return jsonify({'message': 'File uploaded successfully', 'filename': os.path.basename(file_path)}), 200
+    # Uploads were never connected to the research pipeline. Do not retain private documents.
+    return jsonify(error="PDF ingestion is not currently supported."), 501
 
 
-# ─── Download Report ──────────────────────────────────────────────────────────
-@research_bp.route('/report', methods=['GET'])
+@research_bp.route('/report')
 def get_report():
-    format_type = request.args.get('format', 'pdf').lower()
+    fmt = request.args.get("format", "pdf").lower()
+    if fmt not in ("pdf", "docx"):
+        return jsonify(error="Unsupported report format"), 400
+    result = own_result()
+    if result is None:
+        return jsonify(error="No research data available. Run research first."), 404
+    from backend.services.report_service import ReportService
+    name = secure_filename(result.get("topic", "report"))[:100] or "report"
+    with tempfile.TemporaryDirectory() as folder:
+        path = os.path.join(folder, f"{name}_report.{fmt}")
+        generate = ReportService.generate_pdf if fmt == "pdf" else ReportService.generate_docx
+        if not generate(result.get("report", {}), path) or not os.path.isfile(path):
+            return jsonify(error="Failed to generate report."), 500
+        with open(path, "rb") as file:
+            buffer = io.BytesIO(file.read())
+    return send_file(buffer, as_attachment=True, download_name=f"{name}_report.{fmt}")
 
-    if 'data' not in latest_research:
-        return jsonify({"error": "No research data available. Run research first."}), 404
 
-    report_data = latest_research['data'].get('report', {})
-    from werkzeug.utils import secure_filename
-    topic = secure_filename(latest_research['data'].get('topic', 'report')) or 'report'
-    if format_type not in ('pdf', 'docx'):
-        return jsonify({'error': 'Unsupported report format'}), 400
-
-    if format_type == 'pdf':
-        output_path = os.path.join(Config.MEMORY_DIR, f"{topic}_report.pdf")
-        result = ReportService.generate_pdf(report_data, output_path)
-    else:
-        output_path = os.path.join(Config.MEMORY_DIR, f"{topic}_report.docx")
-        result = ReportService.generate_docx(report_data, output_path)
-
-    if not result or not os.path.exists(output_path):
-        return jsonify({"error": "Failed to generate report file."}), 500
-
-    return send_file(
-        output_path,
-        as_attachment=True,
-        download_name=os.path.basename(output_path)
-    )
+def reset_owned_result():
+    key = owner()
+    with _lock:
+        if _job["owner"] == key and not _job["running"]:
+            _job.update(owner=None, result=None, status="Idle")
+    session.pop("topic", None)

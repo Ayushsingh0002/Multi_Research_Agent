@@ -43,3 +43,6 @@ A professional, modular AI research system where multiple agents (Coordinator, R
 - **Backend**: Flask, LangChain, PyTorch
 - **AI**: HuggingFace Transformers, FAISS
 - **Frontend**: Bootstrap 5, Jinja2, Dark Mode CSS
+
+## Deployment limitations
+The research workflow runs one job at a time in a single long-lived Python process. Results are session-owned and only the most recent job is retained; a restart clears results. Do not use a serverless/multi-worker deployment for this workflow. A configured Hugging Face token, supported model availability, and sufficient CPU/RAM are required to run live research. PDF upload is disabled until document ingestion is implemented.

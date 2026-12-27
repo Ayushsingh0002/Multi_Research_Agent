@@ -1,11 +1,12 @@
 import os
+import secrets
 from dotenv import load_dotenv
 
 load_dotenv()
 
 class Config:
     # Flask
-    SECRET_KEY = os.getenv("SECRET_KEY", "dev_key")
+    SECRET_KEY = os.getenv("SECRET_KEY") or secrets.token_hex(32)
     
     # API Keys
     TAVILY_API_KEY = os.getenv("TAVILY_API_KEY")

@@ -1,6 +1,5 @@
 from flask import Flask, render_template, request, redirect, url_for, session, jsonify
-from flask_cors import CORS
-from backend.routes.research_routes import research_bp, coordinator
+from backend.routes.research_routes import research_bp, current_status, launch_research, reset_owned_result
 from backend.utils.config import Config
 from backend.utils.logger import logger
 import os
@@ -12,6 +11,7 @@ def create_app():
     
     # Load configuration
     app.config.from_object(Config)
+    app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax", SESSION_COOKIE_SECURE=os.getenv("PUBLIC_DEMO") == "1")
     
     # Register Backend Blueprints
     app.register_blueprint(research_bp, url_prefix='/api')
@@ -37,7 +37,7 @@ def create_app():
             return -1
 
         # Get real-time status from the backend coordinator
-        status_data = coordinator.get_status()
+        status_data = current_status()
         is_researching = status_data["progress"] > 0 and status_data["progress"] < 100
         topic = session.get('topic', '')
         
@@ -69,34 +69,27 @@ def create_app():
 
     @app.route('/start_research', methods=['POST'])
     def start_research():
-        topic = request.form.get('topic')
-        if not topic:
-            return redirect(url_for('dashboard'))
-        
-        # Store topic in session for the frontend
-        session['topic'] = topic
-        
-        # Trigger the actual backend research logic
-        # We can call the coordinator directly or via the API route logic
-        import threading
-        def background_research(t):
-            try:
-                coordinator.run_research_workflow(t)
-            except Exception as e:
-                logger.error(f"Background research failed: {str(e)}")
-
-        thread = threading.Thread(target=background_research, args=(topic,))
-        thread.start()
-        
+        result, status = launch_research(request.form.get("topic"))
+        if status != 202:
+            return jsonify(result), status
         return redirect(url_for('dashboard'))
 
-    @app.route('/reset_research')
+    @app.route('/reset_research', methods=['POST'])
     def reset_research():
-        session.pop('topic', None)
-        # We could also reset the coordinator state here if needed
-        coordinator.status = "Idle"
-        coordinator.progress = 0
+        reset_owned_result()
         return redirect(url_for('dashboard'))
+
+    @app.before_request
+    def block_cross_site():
+        if request.method == "POST" and request.headers.get("Sec-Fetch-Site") == "cross-site":
+            return jsonify(error="Cross-site request blocked"), 403
+
+    @app.after_request
+    def privacy_headers(response):
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["Cache-Control"] = "no-store"
+        return response
 
     # Health check for the merged app
     @app.route('/health')
@@ -105,8 +98,9 @@ def create_app():
 
     return app
 
+app = create_app()
+
 if __name__ == "__main__":
-    app = create_app()
     port = int(os.environ.get("PORT", 5000))
     logger.info(f"Starting Merged Multi Research Agent App on port {port}")
-    app.run(host='0.0.0.0', port=port, debug=False)
+    app.run(host=os.getenv("HOST","127.0.0.1"), port=port, debug=False)
