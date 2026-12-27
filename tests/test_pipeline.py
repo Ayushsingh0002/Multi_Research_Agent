@@ -27,3 +27,13 @@ def test_model_failure_is_not_success(monkeypatch):
     monkeypatch.setattr(LLMLoader, '_call_model', fail)
     with pytest.raises(RuntimeError, match='Research provider unavailable'):
         LLMLoader().query('test')
+
+def test_provider_outage_returns_labeled_sources(monkeypatch):
+    monkeypatch.setattr(WebSearchService, 'search', lambda *a: [{'title':'Source','content':'Sample text','url':'https://example.org'}])
+    def offline(*args):
+        raise RuntimeError("Remote embeddings unavailable")
+    monkeypatch.setattr(EmbeddingModel, 'get_embeddings', offline)
+    result = CoordinatorAgent().run_research_workflow('Solar')
+    assert result['confidence'] is None
+    assert 'Sample text' in result['report']['key_findings']
+    assert 'unverified' in result['report']['abstract']

@@ -99,6 +99,25 @@ class CoordinatorAgent:
                 ],
             }
 
+        except RuntimeError as exc:
+            if str(exc) not in {"Remote embeddings unavailable", "Research provider unavailable"}:
+                raise
+            sources = [r for r in search_results if r.get("content") and
+                       r.get("url", "").startswith(("https://", "http://"))]
+            if not sources:
+                raise
+            excerpts = [f"[{i}] {r['content'][:160]}" for i, r in enumerate(sources, 1)]
+            report = {
+                "title": f"Source digest: {topic}",
+                "abstract": "AI inference unavailable. These are unverified web search excerpts.",
+                "key_findings": "\n\n".join(excerpts),
+                "insights": excerpts,
+                "references": [f"{r.get('title', '')} — {r['url']}" for r in sources],
+            }
+            self._update("Source digest ready (AI unavailable)", 100)
+            return {"topic": topic, "report": report, "confidence": None,
+                    "sources_count": len(sources),
+                    "sources": [{"title": r.get("title", ""), "url": r["url"]} for r in sources]}
         except Exception as exc:
             self.status   = f"Error: {exc}"
             self.progress = 0
